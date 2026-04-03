@@ -7,8 +7,7 @@
     "declaration": true,
     "declarationDir": "./dist",
     "moduleResolution": "node",
-    "skipLibCheck": true,
-    "allowJs": true
+    "skipLibCheck": true
   },
-  "include": ["src/*"]
+  "include": ["src/*.ts", "src/*.d.ts"]
 }
