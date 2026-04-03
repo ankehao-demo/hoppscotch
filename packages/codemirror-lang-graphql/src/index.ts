@@ -9,7 +9,7 @@ import {
 } from "@codemirror/language"
 import { styleTags, tags as t } from "@lezer/highlight"
 
-export const GQLLanguage = LRLanguage.define({
+export const GQLLanguage: LRLanguage = LRLanguage.define({
   parser: parser.configure({
     props: [
       indentNodeProp.add({
@@ -19,12 +19,10 @@ export const GQLLanguage = LRLanguage.define({
       foldNodeProp.add({
         Application: foldInside,
         "SelectionSet FieldsDefinition ObjectValue RootOperationTypeDefinition RootTypeDef":
-          (node) => {
-            return {
-              from: node.from,
-              to: node.to,
-            }
-          },
+          (node) => ({
+            from: node.from,
+            to: node.to,
+          }),
       }),
       styleTags({
         Comment: t.lineComment,
@@ -52,6 +50,6 @@ export const GQLLanguage = LRLanguage.define({
   },
 })
 
-export function GQL() {
+export function GQL(): LanguageSupport {
   return new LanguageSupport(GQLLanguage)
 }
